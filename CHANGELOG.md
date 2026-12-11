@@ -2,6 +2,14 @@
 
 All fixes and changes for *Vivisector: Beast Within* (v1.02 / Patch 1.1).
 
+## [1.0.3] - 2026-12-12
+
+### Audio & VFX Script Fixes
+- **`DATA/Scripts/sounds/Characters_Fire.sndshader` (`Sound_WeaponFire_Sniper`):** Replaced missing `weapon\sniper\sniper4.wav` with randomized `weapon\sniper\Sniper1.wav` / `Sniper2.wav`, restoring firing audio for enemy snipers (`IGuard_Sniper`).
+- **`DATA/Scripts/sounds/computers.sndshader` (`Sound_Computer_Single_End_Of_Transmission`):** Fixed missing `single_` filename prefix (`telemetry4_endoftransmission.wav` -> `single_telemetry4_endoftransmission.wav`).
+- **`DATA/Scripts/sounds/drm32.sndshader` (`Sound_Boulder_Machine_Stress_Loop`):** Replaced missing `areas\drm32\Boulder\bouldermachinestress1b.wav` with existing `areas\drm32\Boulder\gear_broken_loop2a.wav`.
+- **`DATA/Areas/DRM13/Scripts/localgfx.cfg` (`GFX_Wfall_par2.Run`):** Fixed procedure name typo `_call GFX_Wfall_pa2r_Run` -> `_call GFX_Wfall_par2_Run`.
+
 ## [1.0.2] - 2026-12-12
 
 ### Gameplay & Enemy AI (`DATA/Scripts/game/ch_shots.s`)

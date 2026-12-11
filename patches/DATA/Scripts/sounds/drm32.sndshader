@@ -1,0 +1,197 @@
+procedure Sound_MetalFence_Door_Open_1s
+{
+ wav "Areas\drm32\metalfence_door_open2.wav"
+ _call AddVoiceAt(255,0, 0,0,0)
+ description_wav "Areas\drm32\metalfence_door_open2.wav"
+}
+
+procedure Sound_Lock_Fall
+{
+ wav "Areas\drm32\lock_fall.wav"
+ _call AddVoiceAt(255,0, 0,0,0)
+ description_wav "Areas\drm32\lock_fall.wav"
+}
+
+procedure Sound_Motorized_Gates_5s
+{
+ wav "Areas\drm32\gates_motor1b.wav"
+ _call AddVoiceAt(255,0, 0, 0, 0)
+ description_wav "Areas\drm32\gates_motor1b.wav"
+}
+
+procedure Sound_Lion_Open_Gates_2s
+{
+ wav "Areas\drm32\gates_lion_slider_mix2.wav"
+ _call AddVoiceAt(255,0, d_4m, d_22m, 0)
+ description_wav "Areas\drm32\gates_lion_slider_mix2.wav"
+}
+
+procedure Sound_Ore_Lift_Machine_Loop
+{
+ wav "Areas\drm32\orelift_machine_loop1a.wav"
+ _call AddVoiceAt(255,0, d_10m, d_40m, 0)
+ description_wav "Areas\drm32\orelift_machine_loop1a.wav"
+}
+
+procedure Sound_Boulder_Explosion
+{
+ wav "Areas\drm32\boulder_expl1.wav"
+ _call AddVoiceAt(255,0, d_20m, d_50m, 0)
+ description_wav "Areas\drm32\boulder_expl1.wav"
+}
+
+procedure Sound_Balka_Explosion
+{
+ wav "Areas\drm32\beam_expl1.wav"
+ _call AddVoiceAt(255,0, d_20m, d_50m, 0)
+ description_wav "Areas\drm32\beam_expl1.wav"
+}
+
+procedure Sound_Balka_Fall
+{
+ wav "Areas\drm32\beam_fall1.wav"
+ _call AddVoiceAt(255,0, d_20m, d_50m, 0)
+ description_wav "Areas\drm32\beam_fall1.wav"
+}
+
+//Drill
+procedure Sound_DrillMachine_Engine_Loop
+{
+ wav "Areas\drm32\Drill\truck_engine2.wav"
+ _call AddVoiceAt(255,0, d_20m, d_50m, 0)
+ description_wav "Areas\drm32\Drill\truck_engine2.wav"
+}
+
+procedure Sound_DrillMachine_DrillRotate1_Loop
+{
+ wav "Areas\drm32\Drill\drill1_run1b.wav"
+ _call AddVoiceAt(255,0, d_20m, d_50m, 0)
+ description_wav "Areas\drm32\Drill\drill1_run1b.wav"
+}
+
+procedure Sound_DrillMachine_DrillRotate2_Loop
+{
+ wav "Areas\drm32\Drill\drill2_run1a.wav"
+ _call AddVoiceAt(255,0, d_20m, d_50m, 0)
+ description_wav "Areas\drm32\Drill\drill2_run1a.wav"
+}
+
+procedure Sound_DrillMachine_StartDrill
+{
+ wav "Areas\drm32\Drill\start_drill.wav"
+ _call AddVoiceAt(255,0, d_50m, d_100m, 0)
+ description_wav "Areas\drm32\Drill\start_drill.wav"
+}
+
+
+//Boulders
+procedure Sound_Boulder_Machine_Loop(float is_stop)
+{
+ wav "areas\drm32\Boulder\Boulder_Machine1_mix2a.wav"
+   if (is_stop > 0)
+   {
+      stop_voice
+      exit
+   }
+ _call AddVoiceAt(255, 0, d_10m, d_40m, 0);
+ description_wav "areas\drm32\Boulder\Boulder_Machine1_mix2a.wav"
+}
+
+procedure Sound_Boulder_Machine_Stress_Loop(float is_stop)
+{
+ wav "areas\drm32\Boulder\gear_broken_loop2a.wav"
+   if (is_stop > 0)
+   {
+      stop_voice
+      exit
+   }
+ _call AddVoiceAt(255, 0, d_8m, d_40m, 0);
+ description_wav "areas\drm32\Boulder\gear_broken_loop2a.wav"
+}
+
+
+
+
+procedure Sound_Boulders_Hit_Single
+{
+   ax = 1+rrand(4)
+   stri "areas\drm32\Boulder\boulder_single%d.wav"
+   wav str_ax
+   _call AddVoiceAt(255, 0, d_4m, d_12m, 0)  
+   description_wav "areas\drm32\Boulder\boulder_single1.wav"
+}
+
+procedure Sound_Boulders_Hit_Multi_Distant
+{
+   ax = 1+rrand(3)
+   stri "areas\drm32\Boulder\boulder_distant%d.wav"
+   wav str_ax
+   _call AddVoiceAt(255, 0, d_4m, d_12m, 0)  
+   description_wav "areas\drm32\Boulder\boulder_distant1.wav"
+}
+
+procedure Sound_Boulders_Hit_Multi_Debris
+{
+   ax = 1+rrand(8)
+   stri "areas\drm32\Boulder\boulder_fall_multi%d.wav"
+   wav str_ax
+   _call AddVoiceAt(255, 0, d_4m, d_12m, 0)  
+   description_wav "areas\drm32\Boulder\boulder_fall_multi1.wav"
+}
+
+procedure Sound_MetalFence_Hit_Rattle
+{
+   ax = 1+rrand(1)
+   stri "areas\drm32\metal_hit_rattle%d.wav"
+   wav str_ax
+   _call AddVoiceAt(255, 0, d_4m, d_12m, 0)  
+   description_wav "areas\drm32\metal_hit_rattle1.wav"
+}
+
+procedure Sound_MetalFence_Fall
+{
+ wav "Areas\drm32\metal_hit_fall.wav"
+ _call AddVoiceAt(255,0, d_4m, d_20m, 0)  
+ description_wav "Areas\drm32\metal_hit_fall.wav"
+}
+
+procedure Sound_Underworld_Explosion
+{
+ wav "Areas\drm32\underworld_expl.wav"
+ _call AddVoiceAt(255,0, d_6m, d_30m, 0)  
+ description_wav "Areas\drm32\underworld_expl.wav"
+}
+
+procedure Sound_Lion_Stone
+{
+ wav "Areas\drm32\lion_stone2b.wav"
+ _call AddVoiceAt(255,0, d_6m, d_25m, 0)  
+ description_wav "Areas\drm32\lion_stone2b.wav"
+}
+
+
+procedure Sound_GearBroken1_Loop(float is_stop)
+{
+ wav "areas\drm32\Boulder\gear_broken_loop2a.wav"
+   if (is_stop > 0)
+   {
+      stop_voice
+      exit
+   }
+ _call AddVoiceAt(255, 0, d_4m, d_20m, 0);
+ description_wav "areas\drm32\Boulder\gear_broken_loop2a.wav"
+}
+
+procedure Sound_GearBroken2_Loop(float is_stop)
+{
+ wav "areas\drm32\Boulder\gear_stuck3.wav"
+   if (is_stop > 0)
+   {
+      stop_voice
+      exit
+   }
+ _call AddVoiceAt(255, 0, d_4m, d_20m, 0);
+ description_wav "areas\drm32\Boulder\gear_stuck3.wav"
+}
+
+

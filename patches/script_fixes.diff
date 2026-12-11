@@ -185,3 +185,33 @@
 +   if (ch.type = ctype_Gorilla) { call Ch_Gorilla_Shot; exit }
 -   if (ch.type = ctype_Gorilla) { call Ch_Gorilla_Fire; exit } (after check_attack_aiming)
 -   if (ch.type = ctype_Gorilla) { call Ch_Gorilla_Shot; exit } (after check_attack_aiming)
+
+===================================================================
+--- a/DATA/Scripts/sounds/Characters_Fire.sndshader
++++ b/DATA/Scripts/sounds/Characters_Fire.sndshader
++   ax = 1+rrand(1)
++   stri "weapon\sniper\Sniper%d.wav"
++   wav str_ax
+-   wav "weapon\sniper\sniper4.wav"
+
+===================================================================
+--- a/DATA/Scripts/sounds/computers.sndshader
++++ b/DATA/Scripts/sounds/computers.sndshader
++ wav "Areas\Computers\single_telemetry4_endoftransmission.wav"
++ description_wav "Areas\Computers\single_telemetry4_endoftransmission.wav"
+- wav "Areas\Computers\telemetry4_endoftransmission.wav"
+- description_wav "Areas\Computers\telemetry4_endoftransmission.wav"
+
+===================================================================
+--- a/DATA/Scripts/sounds/drm32.sndshader
++++ b/DATA/Scripts/sounds/drm32.sndshader
++ wav "areas\drm32\Boulder\gear_broken_loop2a.wav"
++ description_wav "areas\drm32\Boulder\gear_broken_loop2a.wav"
+- wav "areas\drm32\Boulder\bouldermachinestress1b.wav"
+- description_wav "areas\drm32\Boulder\bouldermachinestress1b.wav"
+
+===================================================================
+--- a/DATA/Areas/DRM13/Scripts/localgfx.cfg
++++ b/DATA/Areas/DRM13/Scripts/localgfx.cfg
++ _call GFX_Wfall_par2_Run
+- _call GFX_Wfall_pa2r_Run

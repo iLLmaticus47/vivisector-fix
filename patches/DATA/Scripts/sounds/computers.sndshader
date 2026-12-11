@@ -1,0 +1,109 @@
+procedure Sound_Computer_Connected_To_Waypoint
+{
+ wav "Areas\Computers\connected.wav" 
+ _call AddVoiceAt(255,0, d_2m ,d_10m,0)
+ description_wav "Areas\Computers\connected.wav" 
+}
+
+
+//Single Beeps
+procedure Sound_Computer_Single_Beep1_3beeps_const
+{
+ wav "Areas\Computers\single_beep_3_const.wav" 
+ _call AddVoiceAt(255,0, d_2m ,d_10m,0)
+ description_wav "Areas\Computers\single_beep_3_const.wav"
+}
+
+procedure Sound_Computer_Single_Beep2_ComplexBeep
+{
+ wav "Areas\Computers\single_beep_complex.wav" 
+ _call AddVoiceAt(255,0, d_2m ,d_10m,0)
+ description_wav "Areas\Computers\single_beep_complex.wav"
+}
+
+procedure Sound_Computer_Single_Beep3_Sonar
+{
+ wav "Areas\Computers\single_beep_sonar.wav" 
+ _call AddVoiceAt(255,0, d_2m ,d_10m,0)
+ description_wav "Areas\Computers\single_beep_sonar.wav"
+}
+
+procedure Sound_Computer_Single_Beep4_Scanner_2_7s
+{
+ wav "Areas\Computers\single_scanner_working.wav" 
+ _call AddVoiceAt(255,0, d_2m ,d_10m,0)
+ description_wav "Areas\Computers\single_scanner_working.wav"
+}
+
+procedure Sound_Computer_Single_End_Of_Transmission
+{
+ wav "Areas\Computers\single_telemetry4_endoftransmission.wav" 
+ _call AddVoiceAt(128, 0, d_2m ,d_10m, 0)
+ description_wav "Areas\Computers\single_telemetry4_endoftransmission.wav" 
+}
+
+//Loops
+procedure Sound_Computer_Telemetry1_Loop
+{
+ wav "Areas\Computers\telemetry1.wav" 
+ _call AddVoiceAt(255,0, d_2m ,d_8m, 0)
+ description_wav "Areas\Computers\telemetry1.wav" 
+}
+
+procedure Sound_Computer_Telemetry2_DataTransfer_Loop
+{
+ wav "Areas\Computers\telemetry2_data.wav" 
+ _call AddVoiceAt(255,0, d_2m ,d_8m, 0)
+ description_wav "Areas\Computers\telemetry2_data.wav" 
+}
+
+procedure Sound_Computer_Telemetry3_DataTransfer_Loop
+{
+ wav "Areas\Computers\telemetry3_data.wav" 
+ _call AddVoiceAt(255,0, d_2m ,d_8m, 0)
+ description_wav "Areas\Computers\telemetry3_data.wav" 
+}
+
+procedure Sound_Computer_Telemetry4_Transmission_Loop
+{
+ wav "Areas\Computers\telemetry4_transmission.wav" 
+ _call AddVoiceAt(128,0, d_2m ,d_8m, 0)
+ description_wav "Areas\Computers\telemetry4_transmission.wav" 
+}
+
+procedure Sound_Computer_Telemetry5_Complex_Loop
+{
+ wav "Areas\Computers\telemetry5.wav" 
+ _call AddVoiceAt(255,0, d_2m ,d_8m, 0)
+ description_wav "Areas\Computers\telemetry5.wav" 
+}
+
+procedure Sound_Computer_Telemetry6_OpticalReader_Loop
+{
+ wav "Areas\Computers\telemetry6.wav" 
+ _call AddVoiceAt(255,0, d_2m ,d_8m, 0)
+ description_wav "Areas\Computers\telemetry6.wav" 
+}
+
+procedure Sound_Computer_Telemetry6_Voice_Loop
+{
+ wav "Areas\Computers\telemetry7_computervoice2.wav" 
+ _call AddVoiceAt(200, 0, d_2m ,d_8m, 0)
+ description_wav "Areas\Computers\telemetry7_computervoice2.wav" 
+}
+
+procedure Sound_Computer_Teletype_Loop
+{
+ wav "Areas\Computers\computer_teletype.wav" 
+ _call AddVoiceAt(255,0, d_2m ,d_8m, 0)
+ description_wav "Areas\Computers\computer_teletype.wav" 
+}
+
+procedure Sound_Computer_Terminal_Message
+{
+ wav "Areas\Computers\teminal_mess.wav" 
+ _call AddVoiceAt(255,0, d_2m ,d_8m, 0)
+ description_wav "Areas\Computers\teminal_mess.wav" 
+}
+
+

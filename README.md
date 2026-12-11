@@ -69,7 +69,7 @@ The resulting `d3d9.dll` links `libgcc` statically and only depends on standard 
 
 - [CHANGELOG.md](CHANGELOG.md) — Full list of every fix
 - [docs/REVERSE_ENGINEERING.md](docs/REVERSE_ENGINEERING.md) — Engine layout, mapped `Vivisector.exe` addresses, globals, and shader root-cause notes
-- [patches/script_fixes.diff](patches/script_fixes.diff) — Exact line diff for all 15 patched script files
+- [patches/script_fixes.diff](patches/script_fixes.diff) — Exact line diff for all 19 patched script files
 
 ## License
 

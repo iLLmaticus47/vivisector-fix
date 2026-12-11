@@ -1,0 +1,156 @@
+procedure Sound_WeaponFire_M16
+{
+//      stri "1"
+//      _call AddMessage
+   _nv.x = vector.x - tcamera.x
+   _nv.y = vector.y - tcamera.y
+   _nv.z = vector.z - tcamera.z
+   _call VectorLength(&_nv.x)
+   result /= 128
+
+   if (result < 70)
+   {
+    wav "weapon\m16\m16_guard.wav"
+    _call addvoiceat(255, 0, d_5m, d_60m, s_occl)
+    exit
+   }
+
+   wav "weapon\m16\m16_distant1.wav"
+   _call addvoiceat(255, 0, d_20m, d_150m, 0)
+}
+
+procedure Sound_WeaponFire_M162
+{
+//      stri " 2"
+//      _call AddMessage
+   _nv.x = vector.x - tcamera.x
+   _nv.y = vector.y - tcamera.y
+   _nv.z = vector.z - tcamera.z
+   _call VectorLength(&_nv.x)
+   result /= 128
+
+   if (result < 70)
+   {
+    wav "weapon\m16\m16_guard2.wav"
+    _call addvoiceat(255, 0, d_5m, d_60m, s_occl)
+    exit
+   }
+
+   wav "weapon\m16\m16_distant2.wav"
+   _call addvoiceat(255, 0, d_20m, d_150m, 0)
+}
+
+procedure Sound_WeaponFire_M16Silent
+{
+   wav "weapon\m16\m16_silencer2guard.wav"
+   _call addvoiceat(255, 0, d_8m, d_50m, s_occl)
+}
+
+procedure Sound_WeaponFire_M60
+{
+   wav "weapon\m60\m60_fire1.wav"
+   _call addvoiceat(255, 0, d_10m, d_50m, s_occl)
+}
+
+procedure Sound_WeaponFire_Shotgun
+{
+   ax = 1+rrand(2)
+   stri "Weapon\Shotgun\Shotgun%d.wav"
+   wav str_ax
+   _call addvoiceat(160, 0, 0, 0, 0)
+
+   wav "weapon\shotgun\shotgun_autoreload.wav"
+   _call addvoiceat(200, 0, d_4m, d_70m, s_occl)
+}
+
+//Hyena
+procedure Sound_WeaponFire_Tesla
+{
+   ax = 1+rrand(2)
+   stri "characters\humanimals\hhyena\hhyena_fire%d.wav"
+   wav str_ax
+   _call AddVoiceAt(255,0, d_4m, d_150m, s_occl)
+}
+
+
+procedure Sound_WeaponFire_Gauss
+{
+//      stri "1"
+//      _call AddMessage
+   wav  "weapon\m60\m60_fire1.wav"
+   _call addvoiceat(255, 0, d_8m, d_50m, s_occl)
+}
+
+procedure Sound_WeaponFire_Gauss2
+{
+//      stri " 2"
+//      _call AddMessage
+   wav  "weapon\m60\m60_fire1.wav"
+   _call addvoiceat(255, 0, d_8m, d_50m, s_occl)
+}
+
+
+procedure Sound_WeaponFire_HelixCannon
+{
+   wav  "weapon\m60\m60_fire1.wav"
+   _call addvoiceat(255, 0, d_10m, d_50m, s_occl)
+}
+
+procedure Sound_WeaponFire_MiniGun
+{
+   wav "weapon\m60\m60_fire1.wav"
+   _call addvoiceat(255, 0, d_10m, d_300m, 0)
+}
+
+procedure Sound_WeaponFire_BullMiniGun
+{
+   ax = 1+rrand(1)
+   stri "Characters\Bosses\Bull\bull_fire%d.wav"
+   wav str_ax
+   _call addvoiceat(255,0,d_14m,d_150m,0)
+}
+
+procedure Sound_WeaponFire_BullBazook
+{
+   ax = 1+rrand(1)
+   stri "weapon\bazook\bazook_fire%d.wav"
+   wav str_ax
+   _call addvoiceat(255,0,d_14m,d_150m,0)
+}
+
+procedure Sound_WeaponFire_Sniper
+{
+   ax = 1+rrand(1)
+   stri "weapon\sniper\Sniper%d.wav"
+   wav str_ax
+   _call addvoiceat(255, 0, d_10m, d_200m, 0)
+}
+
+
+procedure Sound_WeaponFire_TigerBazook
+{
+//   ax = rrand(2)
+//   if (ax > 1)
+//   {
+//     call Sound_Tiger_Sight
+//     goto TBFIRE
+//   }
+
+   call Sound_Tiger_Attack
+
+//:TBFIRE
+
+   ax = 1+rrand(1)
+   stri "weapon\bazook\bazook_fire%d.wav"
+   wav str_ax
+   _call addvoiceat(255, 0, d_8m, d_60m, s_occl)
+}
+
+//////////////
+procedure Sound_Fire_Pistol
+{
+   ax = 1+rrand(2)
+   stri "weapon\pistol\pistol_new%d.wav"
+   wav str_ax
+   _call addvoiceat(255,0, d_4m, d_24m,s_occl)
+}
