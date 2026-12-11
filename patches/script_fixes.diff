@@ -175,3 +175,13 @@
 + 
 -    stri "Areas\drm31\train\steam1.wav"
 
+
+===================================================================
+--- a/DATA/Scripts/game/ch_shots.s
++++ b/DATA/Scripts/game/ch_shots.s
++   get_objectdata "character"
++   ch_damage_mask = ch.damagemask
++   if (ch.type = ctype_Gorilla) { call Ch_Gorilla_Fire; exit }
++   if (ch.type = ctype_Gorilla) { call Ch_Gorilla_Shot; exit }
+-   if (ch.type = ctype_Gorilla) { call Ch_Gorilla_Fire; exit } (after check_attack_aiming)
+-   if (ch.type = ctype_Gorilla) { call Ch_Gorilla_Shot; exit } (after check_attack_aiming)

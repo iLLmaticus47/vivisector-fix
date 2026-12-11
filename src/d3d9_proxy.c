@@ -15,22 +15,26 @@
  *      Clamping MAGFILTER to D3DTEXF_LINEAR (2) restores all 111/111 shaders while
  *      preserving full 16x Anisotropic Filtering on MINFILTER.
  *
- *   2. MaxFPS (default: 120)
+ *   2. FixShaderValidation (default: 1)
+ *      Prevents modern D3D9 drivers from rejecting legacy fixed-function .fx techniques
+ *      during ID3DXEffect::ValidateTechnique() due to leftover loading-screen device states.
+ *
+ *   3. MaxFPS (default: 120)
  *      Hybrid QPC + Sleep(1) + short spin-wait frame limiter inside IDirect3DDevice9::Present.
  *      Prevents 500+ FPS GPU coil whine and Newton Physics / delta_t micro-step instability.
  *
- *   3. Force32BitBackBuffer (default: 1)
+ *   4. Force32BitBackBuffer (default: 1)
  *      Upgrades 16-bit D3DFMT_R5G6B5 / D3DFMT_X1R5G5B5 requests (from default @r.32bitmode = 0)
  *      to 32-bit D3DFMT_X8R8G8B8 for cleaner color and better Windows 10/11 compatibility.
  *
- *   4. ForceVSync (default: 0)
+ *   5. ForceVSync (default: 0)
  *      0 = game default, 1 = force VSync ON, -1 = force VSync OFF.
  *
- *   5. BorderlessWindowed (default: 0)
+ *   6. BorderlessWindowed (default: 0)
  *      Optional borderless fullscreen mode (WS_POPUP windowed at backbuffer/desktop size)
  *      for instant Alt+Tab without D3DERR_DEVICELOST.
  *
- *   6. FixInitialAspectRatio (default: 1)
+ *   7. FixInitialAspectRatio (default: 1)
  *      Runtime-patches Vivisector.exe's hardcoded 4:3 constant (1.3333f @ 0x004f885c, verified
  *      by exact byte signature before patching) to match the actual backbuffer aspect ratio
  *      (width / height) so initial projection has 1:1 square pixels before scripts take over.
@@ -201,7 +205,7 @@ static BOOL PatchVtableSlot(void* comObj, int slotIndex, void* hookFn, void** ou
         LogMsg("[VivisectorFix] VirtualProtect failed on vtbl[%d]: err=%lu", slotIndex, GetLastError());
         return FALSE;
     }
-    if (outOrig && *outOrig == NULL) {
+    if (outOrig && vtbl[slotIndex] != hookFn) {
         *outOrig = vtbl[slotIndex];
     }
     vtbl[slotIndex] = hookFn;
@@ -300,31 +304,29 @@ static HRESULT WINAPI Hooked_ValidateDevice(void* pThis, DWORD* pNumPasses) {
     /*
      * Vivisector.exe never calls ValidateDevice directly; only d3dx9_24.dll calls it
      * inside ID3DXEffect::ValidateTechnique during effect loading. On modern D3D9 drivers,
-     * fixed-function (PixelShader == NULL) techniques fail ValidateDevice due to leftover
-     * loading-screen/menu device states (0x80004005 / 0x88760822), breaking 25 .fx shaders
-     * including brokentv.fx, noshadow.fx, default.fx, effect01.fx, skin_shadow.fx, etc.
+     * legacy fixed-function techniques (brokentv.fx, default.fx, noshadow.fx, effect01.fx,
+     * skin_shadow.fx, wavesZXYY.fx, etc.) fail ValidateDevice due to leftover loading-screen
+     * device states (0x80004005 / 0x88760822). Every shader in Vivisector is vs_1_1..ps_3_0
+     * or fixed-function, so overriding ValidateDevice failures restores all 111/111 shaders.
      */
-    void** vtbl = *(void***)pThis;
-    void* ps = NULL;
-    if (vtbl && vtbl[108]) {
-        PFN_GetPixelShader pGetPS = (PFN_GetPixelShader)vtbl[108];
-        if (SUCCEEDED(pGetPS(pThis, &ps)) && ps != NULL) {
-            void** psVtbl = *(void***)ps;
-            if (psVtbl && psVtbl[2]) ((PFN_ComRelease)psVtbl[2])(ps);
-            return hr; /* Real programmable pixel shader failure: do not override */
-        }
-    }
-
     LONG n = InterlockedIncrement(&g_valDevFixCount);
-    if (n <= 3) {
+    if (n <= 5) {
+        void** vtbl = *(void***)pThis;
+        void* ps = NULL;
         DWORD mag0 = 0, cop0 = 0, cop1 = 0;
+        if (vtbl && vtbl[108]) {
+            if (SUCCEEDED(((PFN_GetPixelShader)vtbl[108])(pThis, &ps)) && ps != NULL) {
+                void** psVtbl = *(void***)ps;
+                if (psVtbl && psVtbl[2]) ((PFN_ComRelease)psVtbl[2])(ps);
+            }
+        }
         if (vtbl && vtbl[68]) ((PFN_GetSamplerState)vtbl[68])(pThis, 0, D3DSAMP_MAGFILTER, &mag0);
         if (vtbl && vtbl[66]) {
             ((PFN_GetTSS)vtbl[66])(pThis, 0, 1, &cop0);
             ((PFN_GetTSS)vtbl[66])(pThis, 1, 1, &cop1);
         }
-        LogMsg("[VivisectorFix] Fixed-function ValidateDevice override #%ld (orig hr=0x%08lx mag0=%lu cop0=%lu cop1=%lu)",
-               n, (unsigned long)hr, mag0, cop0, cop1);
+        LogMsg("[VivisectorFix] ValidateDevice override #%ld (orig hr=0x%08lx ps=%p mag0=%lu cop0=%lu cop1=%lu)",
+               n, (unsigned long)hr, ps, mag0, cop0, cop1);
     }
 
     if (pNumPasses) *pNumPasses = 1;
@@ -481,7 +483,7 @@ BOOL WINAPI DllMain(HINSTANCE hinstDLL, DWORD fdwReason, LPVOID lpvReserved) {
         if (g_cfg.enableLog) {
             FILE* f = fopen("vivisector_fix.log", "w");
             if (f) {
-                fprintf(f, "[VivisectorFix] v1.0.1 initialized | AnisoMagFix=%d ShaderValFix=%d Force32Bit=%d VSync=%d Borderless=%d AspectFix=%d MaxFPS=%d\n",
+                fprintf(f, "[VivisectorFix] v1.0.2 initialized | AnisoMagFix=%d ShaderValFix=%d Force32Bit=%d VSync=%d Borderless=%d AspectFix=%d MaxFPS=%d\n",
                     g_cfg.fixAnisoMagFilter, g_cfg.fixShaderValidation, g_cfg.force32BitBackBuffer, g_cfg.forceVSync,
                     g_cfg.borderlessWindowed, g_cfg.fixInitialAspectRatio, g_cfg.maxFPS);
                 fclose(f);

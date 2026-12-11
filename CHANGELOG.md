@@ -2,6 +2,14 @@
 
 All fixes and changes for *Vivisector: Beast Within* (v1.02 / Patch 1.1).
 
+## [1.0.2] - 2026-12-12
+
+### Gameplay & Enemy AI (`DATA/Scripts/game/ch_shots.s`)
+- **Fixed Gorilla grenade-launcher firing bug (e.g. DRM 15 dam):** In `Character_Shot` and `Character_Fire`, moved `ctype_Gorilla` ahead of `_call check_attack_aiming`. The engine's `check_attack_aiming` (`Vivisector.exe @ 0x0041cbf0`) enforces a 3D torso dot-product cone (`> 0.86`, ~30.7°) between `object_btors -> object_ftors` and `AttackTarget`, which routinely rejected shots from upright Gorillas firing ballistic mortar arcs (`CalcBombDirection`) from elevated ledges—causing them to play firing animations, sound, and smoke without spawning grenades.
+
+### Engine & Direct3D 9 Proxy (`src/d3d9_proxy.c`)
+- **Hardened `ValidateDevice` and multi-device vtable hooking:** Removed the `GetPixelShader() != NULL` gate inside `Hooked_ValidateDevice` so leftover pixel shader state during level reloads cannot bypass `FixShaderValidation=1`, and updated `PatchVtableSlot` to refresh original function pointers if a second device instance uses a distinct vtable.
+
 ## [1.0.1] - 2026-12-11
 
 ### Engine & Direct3D 9 Proxy (`src/d3d9_proxy.c`, `vivisector_fix.ini`)
