@@ -87,11 +87,17 @@ typedef HRESULT (WINAPI *PFN_CreateDevice)(
 
 typedef HRESULT (WINAPI *PFN_Reset)(void* pThis, D3DPP* pPP);
 typedef HRESULT (WINAPI *PFN_Present)(void* pThis, const RECT* pSrc, const RECT* pDst, HWND hDst, const void* pDirty);
+typedef HRESULT (WINAPI *PFN_GetTSS)(void* pThis, DWORD Stage, DWORD Type, DWORD* pValue);
+typedef HRESULT (WINAPI *PFN_GetSamplerState)(void* pThis, DWORD Sampler, DWORD Type, DWORD* pValue);
 typedef HRESULT (WINAPI *PFN_SetSamplerState)(void* pThis, DWORD Sampler, DWORD Type, DWORD Value);
+typedef HRESULT (WINAPI *PFN_ValidateDevice)(void* pThis, DWORD* pNumPasses);
+typedef HRESULT (WINAPI *PFN_GetPixelShader)(void* pThis, void** ppShader);
+typedef ULONG   (WINAPI *PFN_ComRelease)(void* pThis);
 
 /* Configuration loaded from vivisector_fix.ini */
 typedef struct {
     int fixAnisoMagFilter;
+    int fixShaderValidation;
     int force32BitBackBuffer;
     int forceVSync;
     int borderlessWindowed;
@@ -100,7 +106,7 @@ typedef struct {
     int enableLog;
 } FixConfig;
 
-static FixConfig g_cfg = { 1, 1, 0, 0, 1, 120, 1 };
+static FixConfig g_cfg = { 1, 1, 1, 0, 0, 1, 120, 1 };
 
 static HMODULE g_realD3D9 = NULL;
 static CRITICAL_SECTION g_lock;
@@ -121,8 +127,10 @@ static PFN_CreateDevice    g_origCreateDevice    = NULL;
 static PFN_Reset           g_origReset           = NULL;
 static PFN_Present         g_origPresent         = NULL;
 static PFN_SetSamplerState g_origSetSamplerState = NULL;
+static PFN_ValidateDevice  g_origValidateDevice  = NULL;
 
 static LONG g_magFilterFixCount = 0;
+static LONG g_valDevFixCount = 0;
 static LARGE_INTEGER g_qpcFreq = {0};
 static LARGE_INTEGER g_lastPresent = {0};
 static BOOL g_aspectPatched = FALSE;
@@ -141,13 +149,14 @@ static void LogMsg(const char* fmt, ...) {
 
 static void LoadConfig(void) {
     const char* ini = ".\\vivisector_fix.ini";
-    g_cfg.enableLog             = GetPrivateProfileIntA("Logging",     "EnableLog",             1,   ini);
-    g_cfg.fixAnisoMagFilter     = GetPrivateProfileIntA("Graphics",    "FixAnisotropicMagFilter", 1, ini);
-    g_cfg.force32BitBackBuffer  = GetPrivateProfileIntA("Graphics",    "Force32BitBackBuffer",  1,   ini);
-    g_cfg.forceVSync            = (int)GetPrivateProfileIntA("Graphics", "ForceVSync",          0,   ini);
-    g_cfg.borderlessWindowed    = GetPrivateProfileIntA("Graphics",    "BorderlessWindowed",    0,   ini);
-    g_cfg.fixInitialAspectRatio = GetPrivateProfileIntA("Graphics",    "FixInitialAspectRatio", 1,   ini);
-    g_cfg.maxFPS                = GetPrivateProfileIntA("Performance", "MaxFPS",                120, ini);
+    g_cfg.enableLog             = GetPrivateProfileIntA("Logging",     "EnableLog",               1,   ini);
+    g_cfg.fixAnisoMagFilter     = GetPrivateProfileIntA("Graphics",    "FixAnisotropicMagFilter", 1,   ini);
+    g_cfg.fixShaderValidation   = GetPrivateProfileIntA("Graphics",    "FixShaderValidation",     1,   ini);
+    g_cfg.force32BitBackBuffer  = GetPrivateProfileIntA("Graphics",    "Force32BitBackBuffer",    1,   ini);
+    g_cfg.forceVSync            = (int)GetPrivateProfileIntA("Graphics", "ForceVSync",            0,   ini);
+    g_cfg.borderlessWindowed    = GetPrivateProfileIntA("Graphics",    "BorderlessWindowed",      0,   ini);
+    g_cfg.fixInitialAspectRatio = GetPrivateProfileIntA("Graphics",    "FixInitialAspectRatio",   1,   ini);
+    g_cfg.maxFPS                = GetPrivateProfileIntA("Performance", "MaxFPS",                  120, ini);
     if (g_cfg.maxFPS < 0) g_cfg.maxFPS = 0;
     if (g_cfg.maxFPS > 1000) g_cfg.maxFPS = 1000;
 }
@@ -282,6 +291,46 @@ static HRESULT WINAPI Hooked_SetSamplerState(void* pThis, DWORD Sampler, DWORD T
     return g_origSetSamplerState(pThis, Sampler, Type, Value);
 }
 
+static HRESULT WINAPI Hooked_ValidateDevice(void* pThis, DWORD* pNumPasses) {
+    HRESULT hr = g_origValidateDevice(pThis, pNumPasses);
+    if (SUCCEEDED(hr) || !g_cfg.fixShaderValidation) {
+        return hr;
+    }
+
+    /*
+     * Vivisector.exe never calls ValidateDevice directly; only d3dx9_24.dll calls it
+     * inside ID3DXEffect::ValidateTechnique during effect loading. On modern D3D9 drivers,
+     * fixed-function (PixelShader == NULL) techniques fail ValidateDevice due to leftover
+     * loading-screen/menu device states (0x80004005 / 0x88760822), breaking 25 .fx shaders
+     * including brokentv.fx, noshadow.fx, default.fx, effect01.fx, skin_shadow.fx, etc.
+     */
+    void** vtbl = *(void***)pThis;
+    void* ps = NULL;
+    if (vtbl && vtbl[108]) {
+        PFN_GetPixelShader pGetPS = (PFN_GetPixelShader)vtbl[108];
+        if (SUCCEEDED(pGetPS(pThis, &ps)) && ps != NULL) {
+            void** psVtbl = *(void***)ps;
+            if (psVtbl && psVtbl[2]) ((PFN_ComRelease)psVtbl[2])(ps);
+            return hr; /* Real programmable pixel shader failure: do not override */
+        }
+    }
+
+    LONG n = InterlockedIncrement(&g_valDevFixCount);
+    if (n <= 3) {
+        DWORD mag0 = 0, cop0 = 0, cop1 = 0;
+        if (vtbl && vtbl[68]) ((PFN_GetSamplerState)vtbl[68])(pThis, 0, D3DSAMP_MAGFILTER, &mag0);
+        if (vtbl && vtbl[66]) {
+            ((PFN_GetTSS)vtbl[66])(pThis, 0, 1, &cop0);
+            ((PFN_GetTSS)vtbl[66])(pThis, 1, 1, &cop1);
+        }
+        LogMsg("[VivisectorFix] Fixed-function ValidateDevice override #%ld (orig hr=0x%08lx mag0=%lu cop0=%lu cop1=%lu)",
+               n, (unsigned long)hr, mag0, cop0, cop1);
+    }
+
+    if (pNumPasses) *pNumPasses = 1;
+    return S_OK;
+}
+
 static HRESULT WINAPI Hooked_Present(void* pThis, const RECT* pSrc, const RECT* pDst, HWND hDst, const void* pDirty);
 
 static HRESULT WINAPI Hooked_Reset(void* pThis, D3DPP* pPP) {
@@ -292,6 +341,7 @@ static HRESULT WINAPI Hooked_Reset(void* pThis, D3DPP* pPP) {
         PatchVtableSlot(pThis, 16, (void*)Hooked_Reset, (void**)&g_origReset);
         PatchVtableSlot(pThis, 17, (void*)Hooked_Present, (void**)&g_origPresent);
         PatchVtableSlot(pThis, 69, (void*)Hooked_SetSamplerState, (void**)&g_origSetSamplerState);
+        PatchVtableSlot(pThis, 70, (void*)Hooked_ValidateDevice, (void**)&g_origValidateDevice);
         LeaveCriticalSection(&g_lock);
         g_lastPresent.QuadPart = 0;
     }
@@ -347,6 +397,13 @@ static HRESULT WINAPI Hooked_CreateDevice(
         pThis, Adapter, DeviceType, hFocusWindow, BehaviorFlags,
         usePP, ppReturnedDeviceInterface);
 
+    if (FAILED(hr) && pPP && usePP != pPP) {
+        LogMsg("[VivisectorFix] CreateDevice with adjusted PP failed (0x%08lx), retrying original PP", (unsigned long)hr);
+        hr = g_origCreateDevice(
+            pThis, Adapter, DeviceType, hFocusWindow, BehaviorFlags,
+            pPP, ppReturnedDeviceInterface);
+    }
+
     if (SUCCEEDED(hr) && ppReturnedDeviceInterface && *ppReturnedDeviceInterface) {
         EnterCriticalSection(&g_lock);
         if (PatchVtableSlot(*ppReturnedDeviceInterface, 16, (void*)Hooked_Reset, (void**)&g_origReset)) {
@@ -357,6 +414,9 @@ static HRESULT WINAPI Hooked_CreateDevice(
         }
         if (PatchVtableSlot(*ppReturnedDeviceInterface, 69, (void*)Hooked_SetSamplerState, (void**)&g_origSetSamplerState)) {
             LogMsg("[VivisectorFix] Hooked IDirect3DDevice9::SetSamplerState (vtable[69])");
+        }
+        if (PatchVtableSlot(*ppReturnedDeviceInterface, 70, (void*)Hooked_ValidateDevice, (void**)&g_origValidateDevice)) {
+            LogMsg("[VivisectorFix] Hooked IDirect3DDevice9::ValidateDevice (vtable[70], FixShaderValidation=%d)", g_cfg.fixShaderValidation);
         }
         LeaveCriticalSection(&g_lock);
         g_lastPresent.QuadPart = 0;
@@ -421,8 +481,8 @@ BOOL WINAPI DllMain(HINSTANCE hinstDLL, DWORD fdwReason, LPVOID lpvReserved) {
         if (g_cfg.enableLog) {
             FILE* f = fopen("vivisector_fix.log", "w");
             if (f) {
-                fprintf(f, "[VivisectorFix] v1.0 initialized | AnisoMagFix=%d Force32Bit=%d VSync=%d Borderless=%d AspectFix=%d MaxFPS=%d\n",
-                    g_cfg.fixAnisoMagFilter, g_cfg.force32BitBackBuffer, g_cfg.forceVSync,
+                fprintf(f, "[VivisectorFix] v1.0.1 initialized | AnisoMagFix=%d ShaderValFix=%d Force32Bit=%d VSync=%d Borderless=%d AspectFix=%d MaxFPS=%d\n",
+                    g_cfg.fixAnisoMagFilter, g_cfg.fixShaderValidation, g_cfg.force32BitBackBuffer, g_cfg.forceVSync,
                     g_cfg.borderlessWindowed, g_cfg.fixInitialAspectRatio, g_cfg.maxFPS);
                 fclose(f);
             }

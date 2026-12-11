@@ -2,6 +2,12 @@
 
 All fixes and changes for *Vivisector: Beast Within* (v1.02 / Patch 1.1).
 
+## [1.0.1] - 2026-12-11
+
+### Engine & Direct3D 9 Proxy (`src/d3d9_proxy.c`, `vivisector_fix.ini`)
+- **Added `IDirect3DDevice9::ValidateDevice` (vtable[70]) fix (`FixShaderValidation=1`):** Fixed a remaining case where modern NVIDIA D3D9 drivers still rejected fixed-function (`PixelShader = 0`) `.fx` shaders (`brokentv.fx`, `default.fx`, `noshadow.fx`, `effect01.fx`, `skin_shadow.fx`, etc.) during `ID3DXEffect::ValidateTechnique()` on real level loads due to leftover loading-screen/menu device states (`E_FAIL` / `D3DERR_CONFLICTINGTEXTUREFILTER`). Now logs the original `HRESULT` + sampler/TSS state and allows fixed-function validation to pass while keeping real programmable pixel shader validation intact.
+- **Added `CreateDevice` fallback:** If `CreateDevice` fails with modified presentation parameters (e.g. `Force32BitBackBuffer` or `BorderlessWindowed`), automatically retries with the game's original parameters.
+
 ## [1.0.0] - 2026-12-11
 
 ### Engine & Direct3D 9 Proxy (`src/d3d9_proxy.c`, `vivisector_fix.ini`)
