@@ -1,0 +1,12 @@
+# Compiled binaries & runtime logs
+*.o
+*.obj
+*.exe
+*.log
+d3d9.dll
+*.pdb
+
+# Editor / OS junk
+.DS_Store
+Thumbs.db
+*.swp

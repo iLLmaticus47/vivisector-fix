@@ -1,0 +1,177 @@
+﻿===================================================================
+--- a/DATA/Areas/DRM15/Scripts/plotina.cfg
++++ b/DATA/Areas/DRM15/Scripts/plotina.cfg
++ //  command "aaaaaaaaaaaaa"
+-   command "aaaaaaaaaaaaa"
+
+===================================================================
+--- a/DATA/Areas/DRM37/Scripts/game_lab_lev2.cfg
++++ b/DATA/Areas/DRM37/Scripts/game_lab_lev2.cfg
++   command "call realtime_sc_37_2"
++  delayedcommand "t.unlock frion_death"
+-   command "call real_time_sc_37_2"
+-  dealyedcommand "t.unlock frion_death"
+
+===================================================================
+--- a/DATA/Areas/DRM41/Scripts/switch_sound.cfg
++++ b/DATA/Areas/DRM41/Scripts/switch_sound.cfg
++  command "amb_state = indoor"  
+-  commnad "amb_state = indoor"  
+
+===================================================================
+--- a/DATA/Areas/DRM43/Scripts/action.cfg
++++ b/DATA/Areas/DRM43/Scripts/action.cfg
++ procedure close_shluz4
++   command "a.start close_shluz ocean:shluz6_1"
++   command "a.start close_shluz ocean:shluz6_2"
++   command "a.start close_shluz ocean:shluz6_3"
++   command "a.start close_shluz ocean:shluz6_4"
++ 
++ procedure open_shluz6
++ {
++   command "a.start open_shluz ocean:shluz6_1"
++   command "a.start open_shluz ocean:shluz6_2"
++   command "a.start open_shluz ocean:shluz6_3"
++   command "a.start open_shluz ocean:shluz6_4"
++ }
++ 
++ 
++ {
++ }
++ 
+
+===================================================================
+--- a/DATA/Areas/DRM43/Scripts/gp_zal.cfg
++++ b/DATA/Areas/DRM43/Scripts/gp_zal.cfg
++   command "g.stop this;call ga_setattack3"
+-   command "g.stop this;call ga_setattak3"
+
+===================================================================
+--- a/DATA/Areas/DRM43/Scripts/zeppelin.cfg
++++ b/DATA/Areas/DRM43/Scripts/zeppelin.cfg
++     call realtime_sc_43_1_
+-     call call realtime_sc_43_1_
+
+===================================================================
+--- a/DATA/Scripts/commands/give.s
++++ b/DATA/Scripts/commands/give.s
++    pl.wavail |= 65536
++  unlimited_ammo = 1  
+-    pl.wavail |= 65636
+-  unlimited_ammo 1  
+
+===================================================================
+--- a/DATA/Scripts/commands/giveall.s
++++ b/DATA/Scripts/commands/giveall.s
++    pl.wavail |= 65536
+-    pl.wavail |= 65636
+
+===================================================================
+--- a/DATA/Scripts/description/shaders.cfg
++++ b/DATA/Scripts/description/shaders.cfg
++   detailtexture detail2\det_big2.bmp
+-   detailtexture detail2\det_brick.bmp
+
+===================================================================
+--- a/DATA/Scripts/game/camera.s
++++ b/DATA/Scripts/game/camera.s
++       ax = video.cy*4/3
++       if (video.cx < ax) ax = video.cx
++       tcamera.w = 1/tan(extcamera.fov*_an2rad2)*ax
++       tcamera.h = tcamera.w*render_fovyscale
++    ax = video.cy*4/3
++    if (video.cx < ax) ax = video.cx
++    stack0 *= ax*zoom_power;
++       dizzy_time -= delta_t * 1.1
++       quake_time -= delta_t * 1.1
++    if (quake_time < -5) exit
++    if (quake_time < 0)
++    {
++       camera_ywavefreq = 0
++       camera_ywaveamp  = 0
++    }
++    quake_time = -10
+-       tcamera.w = 1/tan(extcamera.fov*_an2rad2)*video.cx
+-       tcamera.h =tcamera.w*render_fovyscale
+-    stack0 *= video.cx*zoom_power;
+-       dizzy_time -= sqrt(delta_t)/5
+-       quake_time -= sqrt(delta_t)/5
+-    if (quake_time < 0) exit
+-    quake_time = -1
+-    camera_ywavefreq = 0
+-    camera_ywaveamp  = 0
+
+===================================================================
+--- a/DATA/Scripts/gui/gui.cfg
++++ b/DATA/Scripts/gui/gui.cfg
++   if (yw < 0) yw = 0
+
+===================================================================
+--- a/DATA/Scripts/init.cfg
++++ b/DATA/Scripts/init.cfg
++ //r.fx 1
++ //r.tnlground 1
++ //gui_show_map 0
++ //unlimited_ammo 0
+- r.fx 1
+- r.tnlground 1
+- gui_show_map 0
+- unlimited_ammo 0
+
+===================================================================
+--- a/DATA/Scripts/menu/menu_options.s
++++ b/DATA/Scripts/menu/menu_options.s
++    menu_state_min = 0;  menu_state_max = 10
++    case 5;   state_text "1280x720"
++    case 6;   state_text "1366x768"
++    case 7;   state_text "1600x900"
++    case 8;   state_text "1920x1080"
++    case 9;   state_text "2560x1440"
++    case 10;  state_text "3840x2160"
++    get_value "@v.sx"
++    if (ax = 1280)
++       get_value "@v.sy"
++       if (ax = 720) sys_vmode = 5
++    get_value "@v.sx"
++    if (ax = 1366) sys_vmode = 6
++    if (ax = 1600)
++       get_value "@v.sy"
++       if (ax = 900) sys_vmode = 7
++    get_value "@v.sx"
++    if (ax = 1920) sys_vmode = 8
++    if (ax = 2560) sys_vmode = 9
++    if (ax = 3840) sys_vmode = 10
++    if (_sys_vmode <= 4)
++       ax = _sys_vmode
++       set_value "@v.mode"
++    if (_sys_vmode = 5)  { ax = 1280; set_value "@v.sx"; ax = 720;  set_value "@v.sy"; }
++    if (_sys_vmode = 6)  { ax = 1366; set_value "@v.sx"; ax = 768;  set_value "@v.sy"; }
++    if (_sys_vmode = 7)  { ax = 1600; set_value "@v.sx"; ax = 900;  set_value "@v.sy"; }
++    if (_sys_vmode = 8)  { ax = 1920; set_value "@v.sx"; ax = 1080; set_value "@v.sy"; }
++    if (_sys_vmode = 9)  { ax = 2560; set_value "@v.sx"; ax = 1440; set_value "@v.sy"; }
++    if (_sys_vmode = 10) { ax = 3840; set_value "@v.sx"; ax = 2160; set_value "@v.sy"; }
++    {
++    }
++    {
++    }
++    {
++    }
+-    menu_state_min = 0;  menu_state_max = 4
+-    ax = _sys_vmode
+-    set_value "@v.mode"
+
+===================================================================
+--- a/DATA/Scripts/sounds/drm31.sndshader
++++ b/DATA/Scripts/sounds/drm31.sndshader
++    description_wav "Areas\drm31\train\steam1.wav"
++ procedure Sound_Train_Brakes_Short
++    ax = 1+rrand(2)
++    stri "Areas\drm31\train\brakes%d.wav"
++    wav str_ax
++    _call AddVoiceAt(255, 0, d_15m, d_40m, 0)
++    description_wav "Areas\drm31\train\brakes1.wav"
++ {
++ }
++ 
+-    stri "Areas\drm31\train\steam1.wav"
+

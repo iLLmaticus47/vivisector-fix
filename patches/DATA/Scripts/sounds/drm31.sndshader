@@ -1,0 +1,229 @@
+procedure Sound_Lift_Crash_Sequence
+{
+ wav "Areas\drm31\broken_lift_seq.wav"
+ _call AddVoiceAt(255, 0, d_10m, d_30m, 0);
+ description_wav "Areas\drm31\broken_lift_seq.wav"
+}
+
+procedure Sound_Rattle_Hit_Open
+{
+ wav "Areas\drm31\rattle_open.wav"
+ _call AddVoiceAt(255, 0, d_8m, d_16m, 0);
+ description_wav "Areas\drm31\rattle_open.wav"
+}
+
+procedure Sound_Rattle_Fall
+{
+ wav "Areas\drm31\rattle_fall.wav"
+ _call AddVoiceAt(255, 0, d_8m, d_16m, 0);
+ description_wav "Areas\drm31\rattle_fall.wav"
+}
+
+procedure Sound_Large_Platform_Move_8s_Loop
+{
+ wav "Areas\drm31\platform_move22.wav"
+ _call AddVoiceAt(255, 0, d_30m, d_72m, 0);
+ description_wav "Areas\drm31\platform_move22.wav"
+}
+
+procedure Sound_Wooden_Crate_Fall_Crash
+{
+ wav "Areas\drm31\wood_crash_short22.wav"
+ _call AddVoiceAt(255, 0, d_8m, d_22m, 0);
+ description_wav "Areas\drm31\wood_crash_short22.wav"
+}
+
+procedure Sound_Perron_Conteiner_Move_Down
+{
+ wav "Areas\drm31\PerronKontainerLift_down.wav"
+ _call AddVoiceAt(255, 0, d_80m, d_200m, 0);
+ description_wav "Areas\drm31\PerronKontainerLift_down.wav"
+}
+
+procedure Sound_Perron_Conteiner_Move_Right
+{
+ wav "Areas\drm31\PerronKontainerLift_right.wav"
+ _call AddVoiceAt(255, 0, d_80m, d_200m, 0);
+ description_wav "Areas\drm31\PerronKontainerLift_right.wav"
+}
+
+
+//Train - -  - - - -  - - - - - - - - - - - - - - - -  -  -
+procedure Sound_Train_Horn
+{
+ wav "Areas\drm31\train\horn_close.wav"
+ _call AddVoiceAt(255, 0, d_150m, d_200m, 0);
+ description_wav "Areas\drm31\train\horn_close.wav"
+}
+
+procedure Sound_Train_Move1_17s_Loop
+{
+ wav "Areas\drm31\train\trainmove1.wav"
+ _call AddVoiceAt(255, 0, d_100m, d_200m, 0);
+ description_wav "Areas\drm31\train\trainmove1.wav"
+}
+
+procedure Sound_Train_Move2_9s_Loop
+{
+ wav "Areas\drm31\train\trainmove2.wav"
+ _call AddVoiceAt(255, 0, d_100m, d_200m, 0);
+ description_wav "Areas\drm31\train\trainmove2.wav"
+}
+
+//Add more
+procedure Sound_Train_Steam
+{
+   ax = 1+rrand(1)
+   stri "Areas\drm31\train\steam%d.wav"
+   wav str_ax
+   _call AddVoiceAt(255, 0, d_4m, d_10m, 0)  
+   description_wav "Areas\drm31\train\steam1.wav"
+}
+
+procedure Sound_Train_Idle1_5s_Loop
+{
+ wav "Areas\drm31\train\idleloop1.wav"
+ _call AddVoiceAt(255, 0, d_4m, d_30m, 0);
+ description_wav "Areas\drm31\train\idleloop1.wav"
+}
+
+procedure Sound_Train_Idle2_3s_Loop
+{
+ wav "Areas\drm31\train\idleloop2.wav"
+ _call AddVoiceAt(255, 0, d_4m, d_30m, 0);
+ description_wav "Areas\drm31\train\idleloop2.wav"
+}
+
+procedure Sound_Train_Idle3_4s_Loop
+{
+ wav "Areas\drm31\train\idleloop3.wav"
+ _call AddVoiceAt(255, 0, d_4m, d_30m, 0);
+ description_wav "Areas\drm31\train\idleloop3.wav"
+}
+
+procedure Sound_Train_Vagon_Couple
+{
+   ax = 1+rrand(1)
+   stri "Areas\drm31\train\Couple%d.wav"
+   wav str_ax
+   _call AddVoiceAt(255, 0, d_20m, d_40m, 0)  
+   description_wav "Areas\drm31\train\Couple1.wav"
+}
+
+procedure Sound_Train_Brakes_Long
+{
+   ax = 1+rrand(5)
+   stri "Areas\drm31\train\break%d.wav"
+   wav str_ax
+   _call AddVoiceAt(255, 0, d_15m, d_50m, 0)  
+   description_wav "Areas\drm31\train\break1.wav"
+}
+
+procedure Sound_Train_Brakes_StartMove
+{
+   ax = 1+rrand(2)
+   stri "Areas\drm31\train\brakes%d.wav"
+   wav str_ax
+   _call AddVoiceAt(255, 0, d_20m, d_40m, 0)  
+      description_wav "Areas\drm31\train\brakes1.wav"
+}
+
+procedure Sound_Train_Brakes_Short
+{
+   ax = 1+rrand(2)
+   stri "Areas\drm31\train\brakes%d.wav"
+   wav str_ax
+   _call AddVoiceAt(255, 0, d_15m, d_40m, 0)
+   description_wav "Areas\drm31\train\brakes1.wav"
+}
+
+//drm31a train inside - -  - - - -  - - - - - - - - - - - - - - - -  -  -
+
+procedure Sound_Router_Open
+{
+ wav "Areas\drm31\Router\open_big.wav"
+ _call AddVoiceAt(255, 0, d_10m, d_30m, 0);
+ description_wav "Areas\drm31\Router\open_big.wav"
+}
+
+procedure Sound_Router_Open_Panel
+{
+ wav "Areas\drm31\Router\open_small.wav"
+ _call AddVoiceAt(255, 0, d_10m, d_30m, 0);
+ description_wav "Areas\drm31\Router\open_small.wav"
+}
+
+procedure Sound_Router_Insert_Cell
+{
+ wav "Areas\drm31\Router\pr_in.wav"
+ _call AddVoiceAt(255, 0, d_10m, d_30m, 0);
+ description_wav "Areas\drm31\Router\pr_in.wav"
+}
+
+procedure Sound_Router_Remove_Cell
+{
+ wav "Areas\drm31\Router\pr_out.wav"
+ _call AddVoiceAt(255, 0, d_10m, d_30m, 0);
+ description_wav "Areas\drm31\Router\pr_out.wav"
+}
+
+//Train engine - -  - - - -  - - - - - - - - - - - - - - - -  -  -
+
+procedure Sound_Train_Piston_Lt_Loop
+{
+ wav "Areas\drm31\Engine\te_piston_lt.wav"
+ _call AddVoiceAt(240, 0, d_2m, d_8m, 0);
+ description_wav "Areas\drm31\engine\te_piston_lt.wav"
+}
+
+procedure Sound_Train_Piston_Rt_Loop
+{
+ wav "Areas\drm31\Engine\te_piston_rt.wav"
+ _call AddVoiceAt(240, 0, d_2m, d_8m, 0);
+ description_wav "Areas\drm31\engine\te_piston_rt.wav"
+}
+
+procedure Sound_Train_Hand_Lt_Loop
+{
+ wav "Areas\drm31\Engine\te_hand_lt.wav"
+ _call AddVoiceAt(255, 0, d_2m, d_10m, 0);
+ description_wav "Areas\drm31\engine\te_hand_lt.wav"
+}
+
+procedure Sound_Train_Hand_Rt_Loop
+{
+ wav "Areas\drm31\Engine\te_hand_rt.wav"
+ _call AddVoiceAt(255, 0, d_2m, d_10m, 0);
+ description_wav "Areas\drm31\engine\te_hand_rt.wav"
+}
+
+procedure Sound_Train_Engine_Loop
+{
+ wav "Areas\drm31\Engine\te_main.wav"
+ _call AddVoiceAt(255, 0, d_8m, d_24m, 0);
+ description_wav "Areas\drm31\engine\te_main.wav"
+}
+
+procedure Sound_Train_Engine2_Loop
+{
+ wav "Areas\drm31\Engine\te_main2.wav"
+ _call AddVoiceAt(255, 0, d_8m, d_24m, 0);
+ description_wav "Areas\drm31\engine\te_main2.wav"
+}
+
+procedure Sound_Stress_Small
+{
+  ax = 1+rrand(8)
+  stri "Areas\drm34\Platforms\stress%d.wav"
+  wav str_ax
+  _call AddVoiceAt(255, 0, d_2m, d_14m, 0)  
+  description_wav "Areas\drm34\Platforms\stress1.wav"
+}
+
+procedure Sound_Behind_The_Wall_Train
+{
+ wav "Areas\drm31\beind_the_wall1.wav"
+ _call AddVoiceAt(255, 0, d_8m, d_22m, 0);
+ description_wav "Areas\drm31\beind_the_wall1.wav"
+}
+
